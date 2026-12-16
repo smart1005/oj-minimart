@@ -1,0 +1,754 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OJ Minimart — Everything You Need, All in One Place</title>
+    <meta
+      name="description"
+      content="Shop everyday essentials, groceries, beverages, toiletries, household supplies and more at OJ Minimart. Quality products, great prices and convenient shopping."
+    />
+    <meta name="theme-color" content="#0B857F" />
+    <meta
+      property="og:title"
+      content="OJ Minimart — Everything You Need, All in One Place"
+    />
+    <meta
+      property="og:description"
+      content="Shop your everyday essentials, groceries, household supplies and more."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/theme.css" />
+  </head>
+  <body data-shell>
+    <!-- header injected by js/layout.js -->
+
+    <section class="hero" aria-label="Welcome">
+      <!-- Background: Three.js galaxy, with an optional shop video underneath (uploaded in Admin > Site Settings) -->
+      <div class="hero-bg" id="heroBg" aria-hidden="true"></div>
+      <div class="hero-shade"></div>
+      <div class="wrap">
+        <div class="hero-copy">
+          <span class="hero-eyebrow"
+            >Your neighbourhood minimart, online</span
+          >
+          <h1>Everything You Need, <em>All in One Place.</em></h1>
+          <p>
+            Shop your everyday essentials, groceries, household supplies and
+            more. Quality products, great prices and convenient shopping.
+          </p>
+          <div class="hero-buttons">
+            <a class="btn btn-solid" href="products.html">Shop Now &rarr;</a>
+            <a class="btn btn-ghost" href="#explore">Explore Products</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <main>
+      <!-- Shop by category (dynamic) -->
+      <section class="section wrap" id="categories">
+        <div class="section-head">
+          <div><h2>Shop by Category</h2></div>
+          <a class="view-all" href="products.html">View All Products &rarr;</a>
+        </div>
+        <div class="cat-grid" id="catGrid"></div>
+      </section>
+
+      <!-- Best sellers (flip cards) -->
+      <section class="section wrap" id="bestSection">
+        <div class="section-head">
+          <div>
+            <h2>Best Sellers</h2>
+            <p>What our customers keep coming back for.</p>
+          </div>
+          <a class="view-all" href="products.html">View All Products &rarr;</a>
+        </div>
+        <div class="p-grid flip-grid" id="bestGrid"></div>
+      </section>
+
+      <section class="section wrap" id="offersSection" hidden>
+        <div class="section-head">
+          <div>
+            <h2>Special Offers</h2>
+            <p>Real discounts on everyday essentials.</p>
+          </div>
+          <a class="view-all" href="products.html?offers=true"
+            >See All Offers &rarr;</a
+          >
+        </div>
+        <div class="p-grid" id="offersGrid"></div>
+      </section>
+
+      <section class="section wrap" id="newSection">
+        <div class="section-head">
+          <div>
+            <h2>New Arrivals</h2>
+            <p>Check out what's new in our store.</p>
+          </div>
+          <a class="view-all" href="products.html">View All &rarr;</a>
+        </div>
+        <div class="p-grid flip-grid" id="newGrid"></div>
+      </section>
+
+      <!-- Explore -->
+      <section class="section wrap" id="explore">
+        <div class="section-head">
+          <div>
+            <h2>Explore Our Store</h2>
+            <p>Find more products with ease.</p>
+          </div>
+        </div>
+        <div class="explore-bar">
+          <div class="fld">
+            <label for="exSearch">Search</label
+            ><input
+              type="text"
+              id="exSearch"
+              placeholder="Search products..."
+            />
+          </div>
+          <div class="fld">
+            <label for="exCategory">Category</label
+            ><select id="exCategory">
+              <option value="">All Categories</option>
+            </select>
+          </div>
+        </div>
+        <p class="result-meta" id="exMeta"></p>
+        <div class="p-grid" id="exGrid"></div>
+        <div class="load-more">
+          <button id="exMore" hidden>Load More</button>
+        </div>
+      </section>
+
+      <!-- Why us -->
+      <section class="section wrap">
+        <div class="section-head">
+          <div><h2>Why Shop With Us?</h2></div>
+        </div>
+        <div class="why-viewport" id="whyViewport">
+          <div class="why-track" id="whyTrack">
+            <div class="why-slide">
+              <div class="why-card">
+                <div class="ico">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path
+                      d="M12 3l2.600 5.400 5.900.8-4.300 4.100 1 5.800L12 16.300 6.800 19.100l1-5.800L3.500 9.200l5.900-.8z"
+                    />
+                  </svg>
+                </div>
+                <h3>Quality Products</h3>
+                <p>Carefully sourced goods you can trust, every time.</p>
+              </div>
+            </div>
+            <div class="why-slide">
+              <div class="why-card">
+                <div class="ico">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path
+                      d="M20.500 13.500l-7 7a2 2 0 01-2.800 0L3 12.800V4h8.800l8.700 8.700a2 2 0 010 2.800z"
+                    />
+                    <circle cx="8" cy="8.500" r="1.300" />
+                  </svg>
+                </div>
+                <h3>Affordable Prices</h3>
+                <p>Great value on the essentials you buy most.</p>
+              </div>
+            </div>
+            <div class="why-slide">
+              <div class="why-card">
+                <div class="ico">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path
+                      d="M2 3h3l2.600 12.400a2 2 0 002 1.600h8.100a2 2 0 002-1.500L21 7H6"
+                    />
+                    <circle cx="10" cy="20.500" r="1.400" />
+                    <circle cx="18" cy="20.500" r="1.400" />
+                  </svg>
+                </div>
+                <h3>Convenient Shopping</h3>
+                <p>Browse, add to cart and order in a few taps.</p>
+              </div>
+            </div>
+            <div class="why-slide">
+              <div class="why-card">
+                <div class="ico">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6z" />
+                    <path d="M8.500 12l2.500 2.500 4.500-5" />
+                  </svg>
+                </div>
+                <h3>Secure Payments</h3>
+                <p>Pay safely online, or enquire on WhatsApp.</p>
+              </div>
+            </div>
+            <div class="why-slide">
+              <div class="why-card">
+                <div class="ico">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <rect x="3" y="3" width="7.500" height="7.500" rx="1.500" />
+                    <rect
+                      x="13.500"
+                      y="3"
+                      width="7.500"
+                      height="7.500"
+                      rx="1.500"
+                    />
+                    <rect
+                      x="3"
+                      y="13.500"
+                      width="7.500"
+                      height="7.500"
+                      rx="1.500"
+                    />
+                    <rect
+                      x="13.500"
+                      y="13.500"
+                      width="7.500"
+                      height="7.500"
+                      rx="1.500"
+                    />
+                  </svg>
+                </div>
+                <h3>Wide Selection</h3>
+                <p>Food, drinks, toiletries and household items together.</p>
+              </div>
+            </div>
+            <div class="why-slide">
+              <div class="why-card">
+                <div class="ico">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M1 4h13v12H1zM14 8h5l4 4v4h-9" />
+                    <circle cx="6" cy="18" r="2" />
+                    <circle cx="18" cy="18" r="2" />
+                  </svg>
+                </div>
+                <h3>Fast Delivery</h3>
+                <p>Quick delivery straight to your door.</p>
+              </div>
+            </div>
+            <div class="why-slide">
+              <div class="why-card">
+                <div class="ico">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path
+                      d="M21 12a8 8 0 01-11.700 7.100L4 20l1-4.600A8 8 0 1121 12z"
+                    />
+                    <path d="M9 11h6M9 14h4" />
+                  </svg>
+                </div>
+                <h3>Friendly Support</h3>
+                <p>Questions? Our team is a WhatsApp message away.</p>
+              </div>
+            </div>
+            <div class="why-slide">
+              <div class="why-card">
+                <div class="ico">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <circle cx="12" cy="9" r="6" />
+                    <path d="M8.500 14.500L7 21l5-2.500 5 2.500-1.500-6.500" />
+                  </svg>
+                </div>
+                <h3>Trusted Brands</h3>
+                <p>Familiar brands you already know and love.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- footer injected by js/layout.js -->
+
+    <script src="js/config.js"></script>
+    <script src="js/layout.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/whatsapp.js"></script>
+    <script src="js/store.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script>
+      // ---- Hero background: shop video if configured, otherwise a Three.js galaxy ----
+      (function heroBackground() {
+        const host = document.getElementById("heroBg");
+        const cfg = window.SITE_CONFIG || {};
+
+        // Optional shop video, uploaded by the store owner in Admin > Site Settings.
+        // It sits UNDER the galaxy. If none is set, or it fails to load, nothing changes.
+        fetch((cfg.apiBaseUrl || "/api") + "/settings")
+          .then((r) => (r.ok ? r.json() : {}))
+          .then((st) => {
+            if (!st || !st.heroVideoUrl) return;
+            const v = document.createElement("video");
+            v.className = "hero-video";
+            v.muted = true;
+            v.loop = true;
+            v.autoplay = true;
+            v.playsInline = true;
+            v.setAttribute("muted", "");
+            v.setAttribute("playsinline", "");
+            v.preload = "auto";
+            if (st.heroVideoPoster) v.poster = st.heroVideoPoster;
+            v.src = st.heroVideoUrl;
+            v.addEventListener("error", () => v.remove());
+            v.addEventListener(
+              "playing",
+              () => {
+                v.classList.add("ready");
+                host.classList.add("has-video");
+              },
+              { once: true },
+            );
+            host.insertBefore(v, host.firstChild);
+            const p = v.play();
+            if (p && p.catch) p.catch(() => {});
+          })
+          .catch(() => {});
+
+        if (typeof THREE === "undefined") return; // CDN blocked: the gradient stays
+        const reduce = window.matchMedia(
+          "(prefers-reduced-motion: reduce)",
+        ).matches;
+        const small = window.innerWidth < 800;
+        let renderer;
+        try {
+          renderer = new THREE.WebGLRenderer({
+            antialias: false,
+            alpha: true,
+            powerPreference: "low-power",
+          });
+        } catch (e) {
+          return;
+        }
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+        host.appendChild(renderer.domElement);
+
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(55, 1, 0.1, 100);
+        camera.position.set(0, 3.4, 6.6);
+        camera.lookAt(0, 0, 0);
+
+        // soft round sprite so points look like glowing stars, not squares
+        const c = document.createElement("canvas");
+        c.width = c.height = 64;
+        const g = c
+          .getContext("2d")
+          .createRadialGradient(32, 32, 0, 32, 32, 32);
+        g.addColorStop(0, "rgba(255,255,255,1)");
+        g.addColorStop(0.35, "rgba(255,255,255,.55)");
+        g.addColorStop(1, "rgba(255,255,255,0)");
+        const gx = c.getContext("2d");
+        gx.fillStyle = g;
+        gx.fillRect(0, 0, 64, 64);
+        const sprite = new THREE.CanvasTexture(c);
+
+        // spiral galaxy: warm amber core fading to teal arms
+        const COUNT = small ? 9000 : 22000,
+          BRANCHES = 3,
+          RADIUS = 7,
+          SPIN = 0.9;
+        const pos = new Float32Array(COUNT * 3),
+          col = new Float32Array(COUNT * 3);
+        const inner = new THREE.Color("#ffb347"),
+          outer = new THREE.Color("#22d6c8"),
+          edge = new THREE.Color("#7fa8ff");
+        for (let i = 0; i < COUNT; i++) {
+          const r = Math.pow(Math.random(), 1.35) * RADIUS;
+          const angle = ((i % BRANCHES) / BRANCHES) * Math.PI * 2 + r * SPIN;
+          const rnd = () =>
+            Math.pow(Math.random(), 3) *
+            (Math.random() < 0.5 ? 1 : -1) *
+            0.38 *
+            (0.3 + r * 0.16);
+          pos[i * 3] = Math.cos(angle) * r + rnd();
+          pos[i * 3 + 1] = rnd() * 0.55;
+          pos[i * 3 + 2] = Math.sin(angle) * r + rnd();
+          const k = r / RADIUS;
+          const m = inner.clone().lerp(outer, Math.min(1, k * 1.5));
+          if (k > 0.7) m.lerp(edge, (k - 0.7) * 1.6);
+          m.multiplyScalar(
+            (0.35 + 0.65 * Math.min(1, k * 1.4)) * (0.8 + Math.random() * 0.6),
+          ); // dim the dense core so it does not blow out
+          col[i * 3] = m.r;
+          col[i * 3 + 1] = m.g;
+          col[i * 3 + 2] = m.b;
+        }
+        const geo = new THREE.BufferGeometry();
+        geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+        geo.setAttribute("color", new THREE.BufferAttribute(col, 3));
+        const galaxy = new THREE.Points(
+          geo,
+          new THREE.PointsMaterial({
+            size: small ? 0.11 : 0.09,
+            map: sprite,
+            sizeAttenuation: true,
+            vertexColors: true,
+            transparent: true,
+            depthWrite: false,
+            blending: THREE.AdditiveBlending,
+          }),
+        );
+        const group = new THREE.Group();
+        group.add(galaxy);
+        group.rotation.x = 0.28;
+        group.rotation.z = -0.12;
+        scene.add(group);
+
+        // distant background stars
+        const SN = small ? 500 : 1100,
+          sp = new Float32Array(SN * 3);
+        for (let i = 0; i < SN; i++) {
+          const rr = 18 + Math.random() * 22,
+            th = Math.random() * Math.PI * 2,
+            ph = Math.acos(2 * Math.random() - 1);
+          sp[i * 3] = rr * Math.sin(ph) * Math.cos(th);
+          sp[i * 3 + 1] = rr * Math.cos(ph);
+          sp[i * 3 + 2] = rr * Math.sin(ph) * Math.sin(th);
+        }
+        const sg = new THREE.BufferGeometry();
+        sg.setAttribute("position", new THREE.BufferAttribute(sp, 3));
+        scene.add(
+          new THREE.Points(
+            sg,
+            new THREE.PointsMaterial({
+              size: 0.11,
+              map: sprite,
+              color: 0xcfe9ff,
+              transparent: true,
+              opacity: 0.8,
+              depthWrite: false,
+              blending: THREE.AdditiveBlending,
+            }),
+          ),
+        );
+
+        function resize() {
+          const w = host.clientWidth,
+            h = host.clientHeight;
+          renderer.setSize(w, h, false);
+          camera.aspect = w / h;
+          // keep the galaxy to the right of the text on wide screens, centred on phones
+          const wide = w > 800;
+          group.position.x = wide ? 3.1 : 0;
+          group.position.y = wide ? 0 : 1.2;
+          camera.position.z = wide ? 6.6 : 9;
+          camera.updateProjectionMatrix();
+        }
+        resize();
+        new ResizeObserver(resize).observe(host);
+
+        let mx = 0,
+          my = 0;
+        if (!small)
+          window.addEventListener(
+            "pointermove",
+            (e) => {
+              mx = e.clientX / innerWidth - 0.5;
+              my = e.clientY / innerHeight - 0.5;
+            },
+            { passive: true },
+          );
+
+        let running = true,
+          last = performance.now();
+        function frame(now) {
+          requestAnimationFrame(frame);
+          if (!running) {
+            last = now;
+            return;
+          }
+          const dt = Math.min((now - last) / 1000, 0.05);
+          last = now;
+          galaxy.rotation.y += dt * 0.06;
+          camera.position.x += (mx * 1.2 - camera.position.x) * 0.03;
+          camera.position.y += (3.4 - my * 0.9 - camera.position.y) * 0.03;
+          camera.lookAt(group.position.x * 0.4, 0, 0);
+          renderer.render(scene, camera);
+        }
+        if (reduce) {
+          renderer.render(scene, camera);
+          return;
+        } // single still frame
+        requestAnimationFrame(frame);
+        new IntersectionObserver((en) => {
+          running = en[0].isIntersecting && !document.hidden;
+        }).observe(host);
+        document.addEventListener("visibilitychange", () => {
+          running = !document.hidden;
+        });
+      })();
+
+      // ---- "Why shop with us" carousel: cards slide in from the right, out to the left ----
+      (function whyCarousel() {
+        const vp = document.getElementById("whyViewport"),
+          track = document.getElementById("whyTrack");
+        if (
+          !track ||
+          window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        )
+          return;
+        let paused = false,
+          busy = false;
+        function next() {
+          if (paused || busy || document.hidden) return;
+          busy = true;
+          const w = track.firstElementChild.getBoundingClientRect().width;
+          track.style.transition = "transform .7s cubic-bezier(.22,.8,.3,1)";
+          track.style.transform = "translateX(" + -w + "px)";
+          const done = () => {
+            track.style.transition = "none";
+            track.appendChild(track.firstElementChild);
+            track.style.transform = "none";
+            busy = false;
+          };
+          track.addEventListener("transitionend", done, { once: true });
+        }
+        setInterval(next, 3200);
+        vp.addEventListener("mouseenter", () => (paused = true));
+        vp.addEventListener("mouseleave", () => (paused = false));
+        vp.addEventListener("touchstart", () => (paused = true), {
+          passive: true,
+        });
+        vp.addEventListener(
+          "touchend",
+          () => setTimeout(() => (paused = false), 2500),
+          { passive: true },
+        );
+      })();
+
+      const S = window.Store;
+      const $ = (id) => document.getElementById(id);
+
+      // ---- Categories (from Firebase via API — nothing hardcoded) ----
+      async function loadCategories() {
+        const grid = $("catGrid");
+        try {
+          const { categories } = await api.getCategories();
+          grid.innerHTML = "";
+          if (!categories.length) {
+            grid.innerHTML =
+              '<div class="state-box"><b>No categories yet</b>Categories will appear here once the store owner adds them.</div>';
+            return categories;
+          }
+          categories.forEach((c) => grid.appendChild(S.categoryCard(c)));
+          const sel = $("exCategory");
+          categories.forEach((c) => {
+            const o = document.createElement("option");
+            o.value = o.textContent = c.name;
+            sel.appendChild(o);
+          });
+          return categories;
+        } catch (e) {
+          grid.innerHTML =
+            '<div class="state-box"><b>Couldn\'t load categories</b>Please refresh the page.</div>';
+          return [];
+        }
+      }
+
+      // ---- Generic section loader: hides/empties sections gracefully ----
+      async function loadInto(gridId, query, opts) {
+        const grid = $(gridId);
+        S.skeletons(grid, opts.n);
+        try {
+          const { products } = await api.getProducts(query);
+          const list = products.slice(0, opts.n);
+          if (!list.length && opts.hideIfEmpty) {
+            $(opts.section).hidden = true;
+            return;
+          }
+          S.fillGrid(grid, list, opts.emptyTitle, opts.emptyText);
+        } catch (e) {
+          if (opts.hideIfEmpty) {
+            $(opts.section).hidden = true;
+            return;
+          }
+          grid.innerHTML =
+            '<div class="state-box"><b>Couldn\'t load products</b>Please refresh the page.</div>';
+        }
+      }
+
+      // ---- Flip showcase: 4 cards, up to 8 products, random card flips every 2-4s ----
+      async function loadShowcase(gridId, sectionId, query) {
+        const grid = $(gridId);
+        S.skeletons(grid, 4);
+        let products = [];
+        try {
+          products = (await api.getProducts(query)).products.slice(0, 8);
+        } catch (e) {}
+        if (!products.length) { $(sectionId).hidden = true; return; }
+        grid.innerHTML = "";
+        const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (products.length <= 4 || reduce) {
+          products.forEach((p) => grid.appendChild(S.productCard(p)));
+          return;
+        }
+        const pool = products.slice(4); // products not currently on screen
+        const slots = products.slice(0, 4).map((p) => {
+          const el = document.createElement("div");
+          el.className = "flip";
+          const inner = document.createElement("div");
+          inner.className = "flip-inner";
+          const f0 = document.createElement("div"), f1 = document.createElement("div");
+          f0.className = "flip-face"; f1.className = "flip-face back";
+          f0.appendChild(S.productCard(p));
+          inner.append(f0, f1); el.appendChild(inner); grid.appendChild(el);
+          return { inner, faces: [f0, f1], side: 0, angle: 0, product: p };
+        });
+        let paused = false, resume, last = -1;
+        const hold = (ms) => { paused = true; clearTimeout(resume); resume = setTimeout(() => (paused = false), ms); };
+        grid.addEventListener("mouseenter", () => { paused = true; clearTimeout(resume); });
+        grid.addEventListener("mouseleave", () => hold(800));
+        grid.addEventListener("touchstart", () => hold(5000), { passive: true });
+        function flipOne() {
+          if (!paused && !document.hidden) {
+            let i; do { i = Math.floor(Math.random() * 4); } while (i === last);
+            last = i;
+            const sl = slots[i], next = pool.shift();
+            pool.push(sl.product); sl.product = next;
+            const target = sl.faces[1 - sl.side];
+            target.innerHTML = ""; target.appendChild(S.productCard(next));
+            sl.angle += 180; sl.side = 1 - sl.side;
+            sl.inner.style.transform = "rotateY(" + sl.angle + "deg)";
+          }
+          setTimeout(flipOne, 2000 + Math.random() * 2000);
+        }
+        setTimeout(flipOne, 2500);
+      }
+
+      // ---- Explore (server-side filter / sort / pagination) ----
+      const ex = { page: 1, pages: 1, loading: false };
+      function exQuery(page) {
+        const p = new URLSearchParams({ limit: 8, page, sort: "newest" });
+        if ($("exSearch").value.trim())
+          p.set("search", $("exSearch").value.trim());
+        if ($("exCategory").value) p.set("category", $("exCategory").value);
+        return "?" + p.toString();
+      }
+      async function loadExplore(reset) {
+        if (ex.loading) return;
+        ex.loading = true;
+        const grid = $("exGrid"),
+          more = $("exMore");
+        if (reset) {
+          ex.page = 1;
+          S.skeletons(grid, 8);
+        }
+        more.disabled = true;
+        try {
+          const d = await api.getProducts(exQuery(ex.page));
+          if (reset) grid.innerHTML = "";
+          if (reset && !d.products.length)
+            S.fillGrid(
+              grid,
+              [],
+              "No products found",
+              "Try a different search or clear the filters.",
+            );
+          else d.products.forEach((p) => grid.appendChild(S.productCard(p)));
+          ex.pages = d.pages;
+          $("exMeta").textContent = d.total
+            ? d.total + " product" + (d.total === 1 ? "" : "s")
+            : "";
+          more.hidden = ex.page >= ex.pages;
+        } catch (e) {
+          if (reset)
+            grid.innerHTML =
+              '<div class="state-box"><b>Couldn\'t load products</b>Please try again.</div>';
+        } finally {
+          ex.loading = false;
+          more.disabled = false;
+        }
+      }
+      $("exMore").addEventListener("click", () => {
+        ex.page += 1;
+        loadExplore(false);
+      });
+      let t;
+      ["exSearch"].forEach((id) =>
+        $(id).addEventListener("input", () => {
+          clearTimeout(t);
+          t = setTimeout(() => loadExplore(true), 400);
+        }),
+      );
+      ["exCategory"].forEach((id) =>
+        $(id).addEventListener("change", () => loadExplore(true)),
+      );
+
+      (async function init() {
+        loadCategories();
+        loadInto("offersGrid", "?offers=true&limit=8&sort=newest", {
+          n: 4,
+          hideIfEmpty: true,
+          section: "offersSection",
+        }).then(() => {
+          $("offersSection").hidden = !$("offersGrid").querySelector(".p-card");
+        });
+        loadShowcase("bestGrid", "bestSection", "?bestSeller=true&limit=8&sort=newest");
+        loadShowcase("newGrid", "newSection", "?newArrival=true&limit=8&sort=newest");
+        loadExplore(true);
+      })();
+    </script>
+  </body>
+</html>

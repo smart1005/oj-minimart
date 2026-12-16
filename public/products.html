@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>All Products — OJ Minimart</title>
+    <meta name="description" content="Browse every product at OJ Minimart: groceries, beverages, toiletries, household supplies and more." />
+    <meta name="theme-color" content="#0B857F" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/theme.css" />
+  </head>
+  <body data-shell>
+    <main class="section wrap" style="padding-top:26px;min-height:60vh">
+      <div class="section-head">
+        <div><h2 id="pageTitle">All Products</h2><p id="pageSub">Everything on our shelves, in one place.</p></div>
+      </div>
+
+      <div class="explore-bar">
+        <input type="text" id="fSearch" placeholder="Search products..." aria-label="Search products" />
+      </div>
+      <div class="chips" id="chips"></div>
+
+      <p class="result-meta" id="meta"></p>
+      <div id="rows"></div>
+      <div class="p-grid" id="grid" hidden></div>
+    </main>
+
+    <script src="js/config.js"></script>
+    <script src="js/layout.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/whatsapp.js"></script>
+    <script src="js/store.js"></script>
+    <script>
+      const S = window.Store;
+      const $ = (id) => document.getElementById(id);
+      const url = new URLSearchParams(location.search);
+      const st = { all: [], cats: [], cat: "", q: "", offers: false };
+
+      function setTitle(t, sub) { $("pageTitle").textContent = t; $("pageSub").textContent = sub; }
+
+      function renderChips() {
+        const box = $("chips"); box.innerHTML = "";
+        ["", ...st.cats].forEach((name) => {
+          const b = document.createElement("button");
+          b.type = "button"; b.className = "chip" + (st.cat === name ? " active" : "");
+          b.textContent = name || "All Categories";
+          b.addEventListener("click", () => { st.cat = name; st.q = ""; st.offers = false; $("fSearch").value = ""; render(); });
+          box.appendChild(b);
+        });
+      }
+
+      function render() {
+        renderChips();
+        const rows = $("rows"), grid = $("grid");
+        const q = st.q.toLowerCase();
+        const matches = (p) => !q || [p.name, p.brand, p.category, p.description].some((v) => (v || "").toLowerCase().includes(q));
+        const list = st.all.filter((p) => (!st.cat || p.category === st.cat) && matches(p) && (!st.offers || Number(p.compareAtPrice) > Number(p.price)));
+
+        // Category rows only on "All Categories" with no search
+        if (!st.cat && !q && !st.offers) {
+          setTitle("All Products", "Everything on our shelves, by category.");
+          grid.hidden = true; rows.hidden = false; rows.innerHTML = "";
+          $("meta").textContent = st.all.length ? st.all.length + " products" : "";
+          if (!st.all.length) { rows.innerHTML = '<div class="state-box"><b>No products yet</b>Check back soon.</div>'; return; }
+          st.cats.forEach((c) => {
+            const items = st.all.filter((p) => p.category === c);
+            if (!items.length) return;
+            const sec = document.createElement("section"); sec.className = "cat-row";
+            sec.innerHTML = '<div class="cat-row-head"><h3></h3></div><div class="h-scroll"></div>';
+            sec.querySelector("h3").textContent = c;
+            if (items.length > 5) {
+              const more = document.createElement("button");
+              more.type = "button"; more.className = "see-more"; more.textContent = "See more →";
+              more.addEventListener("click", () => { st.cat = c; render(); window.scrollTo({ top: 0, behavior: "smooth" }); });
+              sec.querySelector(".cat-row-head").appendChild(more);
+            }
+            const track = sec.querySelector(".h-scroll");
+            items.slice(0, 8).forEach((p) => track.appendChild(S.productCard(p)));
+            rows.appendChild(sec);
+          });
+          return;
+        }
+
+        rows.hidden = true; grid.hidden = false; grid.innerHTML = "";
+        if (q) setTitle("Results for “" + st.q + "”", ""); else if (st.offers && !st.cat) setTitle("Special Offers", "Products with real discounts."); else setTitle(st.cat, "Browse everything in " + st.cat + ".");
+        $("meta").textContent = list.length ? list.length + " product" + (list.length === 1 ? "" : "s") : "";
+        if (!list.length) S.fillGrid(grid, [], "No products found", "Try a different search or category.");
+        else list.forEach((p) => grid.appendChild(S.productCard(p)));
+      }
+
+      let t;
+      $("fSearch").addEventListener("input", () => { clearTimeout(t); t = setTimeout(() => { st.q = $("fSearch").value.trim(); render(); }, 300); });
+      // keep the header search box in sync with this page's search
+      document.getElementById("siteSearch")?.addEventListener("submit", (e) => {
+        e.preventDefault(); e.stopImmediatePropagation();
+        $("fSearch").value = st.q = $("navSearch").value.trim(); render();
+      }, true);
+
+      (async function init() {
+        S.skeletons($("rows"), 8);
+        try {
+          const [c, p] = await Promise.all([api.getCategories(), api.getProducts("?sort=newest")]);
+          st.cats = c.categories.map((x) => x.name);
+          st.all = p.products;
+          // products whose category is no longer in the list still show under their own name
+          st.all.forEach((x) => { if (x.category && !st.cats.includes(x.category)) st.cats.push(x.category); });
+        } catch (e) {
+          $("rows").innerHTML = '<div class="state-box"><b>Couldn\'t load products</b>Please check your connection and try again.</div>';
+          return;
+        }
+        if (url.get("category")) st.cat = url.get("category");
+        if (url.get("offers") === "true") st.offers = true;
+        if (url.get("search")) { st.q = url.get("search"); $("fSearch").value = st.q; }
+        render();
+        // deep link from a WhatsApp enquiry: products.html?id=...
+        if (url.get("id")) {
+          try { S.openQuickView(await api.getProduct(url.get("id"))); } catch (e) {}
+        }
+      })();
+    </script>
+  </body>
+</html>
