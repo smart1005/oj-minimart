@@ -10,7 +10,7 @@ window.SITE_CONFIG = {
   businessName: "OJ Minimart",
   shortName: "OJ",
   tagline: "Everything You Need, All in One Place.",
-  logoUrl: "", // empty = use the built-in cart logo + text brand mark
+  logoUrl: "images/logo.png", // full logo with the name; empty = built-in cart icon + text
 
   // Contact  (PLACEHOLDER values)
   phone: "+234 801 234 5678",
@@ -42,5 +42,10 @@ window.SITE_CONFIG = {
 
   // Backend API base URL. "/api" = same origin (frontend and API served by
   // one Express service). Use a full URL only if hosted separately.
-  apiBaseUrl: "/api",
+  // On your own computer the API is on the same address; once live, the pages
+  // (Firebase Hosting) call the backend on Render. Replace the URL below with
+  // your real Render address after you deploy it.
+  apiBaseUrl: ["localhost", "127.0.0.1"].includes(location.hostname)
+    ? "/api"
+    : "https://YOUR-APP-NAME.onrender.com/api",
 };
