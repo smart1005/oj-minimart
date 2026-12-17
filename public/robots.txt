@@ -1,0 +1,13 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /cart.html
+Disallow: /checkout.html
+Disallow: /account.html
+Disallow: /orders.html
+Disallow: /order-success.html
+Disallow: /login.html
+Disallow: /register.html
+Disallow: /forgot-password.html
+
+Sitemap: https://oj-minimart.web.app/sitemap.xml

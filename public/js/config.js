@@ -13,9 +13,9 @@ window.SITE_CONFIG = {
   logoUrl: "images/logo.png", // full logo with the name; empty = built-in cart icon + text
 
   // Contact  (PLACEHOLDER values)
-  phone: "+234 801 234 5678",
-  whatsapp: "2348012345678", // wa.me format: country code, no "+", no leading 0
-  email: "support@ojminimart.com",
+  phone: "+234 901 538 1456",
+  whatsapp: "2349015381456",
+  email: "ojminimart10@gmail.com",
   address: {
     text: "Umuahia, Abia State, Nigeria",
     mapEmbedUrl: "", // paste a Google Maps embed URL to show a map; empty hides it
@@ -28,7 +28,7 @@ window.SITE_CONFIG = {
   },
 
   description:
-    "Your everyday essentials, groceries, household supplies and more. Quality products, great prices and convenient shopping.",
+    "Foodstuffs, beverages, snacks, household items and the latest gadgets. Quality products, great prices and convenient online shopping.",
 
   // Commerce
   currency: { code: "NGN", symbol: "₦" },
@@ -47,5 +47,5 @@ window.SITE_CONFIG = {
   // your real Render address after you deploy it.
   apiBaseUrl: ["localhost", "127.0.0.1"].includes(location.hostname)
     ? "/api"
-    : "https://YOUR-APP-NAME.onrender.com/api",
+    : "https://oj-minimart.onrender.com/api",
 };
