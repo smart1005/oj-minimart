@@ -17,8 +17,9 @@ window.SITE_CONFIG = {
   whatsapp: "2349015381456",
   email: "ojminimart10@gmail.com",
   address: {
-    text: "Umuahia, Abia State, Nigeria",
-    mapEmbedUrl: "", // paste a Google Maps embed URL to show a map; empty hides it
+    text: "Haggai's Plaza (after Old Dukes), Ikot-Ekpene Road, Umudike, Umuahia, Abia State",
+    mapEmbedUrl:
+      "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d31772.67575294374!2d7.510401910839844!3d5.479813900000007!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1042c5594434f36b%3A0xb6f0c9c7dc3892fe!2sDUKES%20PLAZA!5e0!3m2!1sen!2sng!4v1797617520066!5m2!1sen!2sng",
   },
   socialLinks: {
     facebook: "",
